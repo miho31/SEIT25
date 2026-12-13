@@ -13,6 +13,7 @@ public class BasicAuthPage {
     WebDriver driver;
     WebDriverWait wait;
 
+
     public BasicAuthPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
