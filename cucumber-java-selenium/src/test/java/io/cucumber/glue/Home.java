@@ -10,8 +10,4 @@ public class Home extends Context {
     super(manager);
   }
 
-  @Given("an example Home Page step")
-  public void exampleHomePageStep() {
-    System.out.println("printing shared stash :" + getTestStash().toString());
-  }
 }

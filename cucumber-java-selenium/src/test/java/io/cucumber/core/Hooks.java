@@ -18,6 +18,7 @@ public class Hooks extends Context {
     super(manager);
   }
 
+
   @Before()
   public void before() {
     ChromeOptions options = new ChromeOptions();
@@ -48,3 +49,6 @@ public class Hooks extends Context {
   }
 
 }
+
+
+

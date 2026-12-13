@@ -1,25 +1,38 @@
 package io.cucumber.pages;
 
-import io.appium.java_client.support.FindBy;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-public class Home extends Page {
+import java.util.ArrayList;
+import java.util.List;
+
+public class Home {
+  By sdtLink = By.linkText("Sortable Data Tables");
+  By basicAuthLink = By.linkText("Basic Auth");
+  By allLinks = By.cssSelector("#content ul li");
+
+  ChromeDriver driver;
 
   public Home(ChromeDriver driver) {
-    super(driver);
-    System.out.println("Homepage title is : " + getTitle().getText());
+    this.driver = driver;
   }
 
-  @FindBy(css = "h1")
-  private WebElement title;
-
-  public WebElement getTitle() {
-    return title;
+  public void clickSortableDataTablesLink() {
+    driver.findElement(sdtLink).click();
   }
 
-  public void refresh() {
-    driver.navigate().refresh();
-    System.out.println("Refreshed page");
+  public void clickBasicAuthLink() {
+    driver.findElement(basicAuthLink).click();
+  }
+
+  public List<String> actualList() {
+    List<WebElement> linksFound = driver.findElements(allLinks);
+    List<String> retrievedList = new ArrayList<>();
+    for (WebElement link : linksFound){
+      retrievedList.add(link.getText().trim());
+    }
+    return retrievedList;
   }
 }
